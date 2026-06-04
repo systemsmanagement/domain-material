@@ -1,24 +1,190 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Domain Material</title>
-<meta name="description" content="Curated technology domains for acquisition.">
+
+<meta name="description" content="Curated science, infrastructure, aerospace, AI, agentic, materials, and technology domains.">
+
+<style>
+
+:root{
+    --bg1:#0E1113;
+    --bg2:#1C2226;
+    --text:#F5F7F2;
+    --muted:#B7C0B0;
+    --accent:#C8FF5A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* Raining letters */
+
+#rain{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+}
+
+.letter{
+    position:absolute;
+    color:rgba(200,255,90,.12);
+    font-size:18px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100vh);
+    }
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+/* Content */
+
+.container{
+    position:relative;
+    z-index:1;
+    max-width:900px;
+    margin:auto;
+    padding:120px 30px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:var(--accent);
+}
+
+p{
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.categories{
+    margin:40px 0;
+}
+
+.categories li{
+    margin-bottom:12px;
+    color:var(--text);
+}
+
+a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+.button{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 24px;
+    border:1px solid var(--accent);
+    border-radius:8px;
+    color:var(--accent);
+    transition:.25s;
+}
+
+.button:hover{
+    background:rgba(200,255,90,.1);
+}
+
+.footer{
+    margin-top:60px;
+    color:#7C8778;
+    font-size:.9rem;
+}
+
+</style>
 </head>
+
 <body>
 
-<h1>Domain Material</h1>
+<div id="rain"></div>
 
-<p>
-Domain Material is a curated portfolio of science, infrastructure,
-aerospace, AI, agentic, materials, and technology domains.
-</p>
+<div class="container">
 
-<p>
-<a href="https://domainmaterial.com">
-Visit DomainMaterial.com
-</a>
-</p>
+    <h1>Domain Material</h1>
+
+    <p>
+        Domain Material is a curated portfolio of business domain names
+        focused on science, infrastructure, aerospace, AI, agentic systems,
+        materials, and technology.
+    </p>
+
+    <ul class="categories">
+        <li>Science Domains</li>
+        <li>Infrastructure Domains</li>
+        <li>AI & Agentic Domains</li>
+        <li>Aerospace & Space Domains</li>
+        <li>Materials Domains</li>
+        <li>Technology Domains</li>
+    </ul>
+
+    <a class="button" href="https://domainmaterial.com">
+        Visit DomainMaterial.com
+    </a>
+
+    <div class="footer">
+        Operated by Systems Management LLC
+    </div>
+
+</div>
+
+<script>
+
+const rain=document.getElementById("rain");
+
+const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+for(let i=0;i<120;i++){
+
+    const span=document.createElement("span");
+
+    span.className="letter";
+
+    span.textContent=
+        chars[Math.floor(Math.random()*chars.length)];
+
+    span.style.left=Math.random()*100+"vw";
+
+    span.style.animationDuration=
+        (8+Math.random()*12)+"s";
+
+    span.style.animationDelay=
+        (-Math.random()*20)+"s";
+
+    span.style.fontSize=
+        (10+Math.random()*18)+"px";
+
+    rain.appendChild(span);
+}
+
+</script>
 
 </body>
 </html>
